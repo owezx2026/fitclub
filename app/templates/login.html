@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}<h1>Вход</h1>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Email<br><input name="email" type="email" required></label>
+<label>Пароль<br><input name="password" type="password" required></label>
+<p><button class="btn">Войти</button></p></form>{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}<h1>Расписание групповых занятий</h1>
+<table><tr><th>Дата и время</th><th>Занятие</th><th>Зал</th><th>Тренер</th><th>Мест</th><th></th></tr>
+{% for c in classes %}<tr><td>{{ c.starts_at.strftime('%d.%m.%Y %H:%M') }}</td><td>{{ c.title }}</td><td>{{ c.hall }}</td><td>{{ c.trainer.full_name }}</td><td>{{ c.capacity }}</td>
+<td>{% if current_user.is_authenticated and current_user.role=='client' %}<form class="inline" method="post" action="{{ url_for('client.book', class_id=c.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn">Записаться</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6">Нет занятий</td></tr>{% endfor %}</table>{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}<h1>Регистрация</h1>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>ФИО<br><input name="full_name" required></label>
+<label>Email<br><input name="email" type="email" required></label>
+<label>Телефон<br><input name="phone" required placeholder="+79001234567"></label>
+<label>Паспорт (серия и номер)<br><input name="passport"></label>
+<label>Пароль<br><input name="password" type="password" required></label>
+<p><button class="btn">Зарегистрироваться</button></p></form>{% endblock %}
