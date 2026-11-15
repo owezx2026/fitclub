@@ -11,7 +11,7 @@ bp = Blueprint("admin", __name__, url_prefix="/admin")
 @bp.route("/users")
 @roles_required("admin")
 def users():
-    return render_template("admin_users.html", users=User.query.order_by(User.id).limit(200).all(),
+    return render_template("admin_users.html", users=User.query.order_by(User.id.desc()).limit(200).all(),
                            roles=ROLES)
 
 

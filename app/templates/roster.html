@@ -1,2 +1,2 @@
 {% extends "base.html" %}{% block content %}<h1>{{ gc.title }}, {{ gc.starts_at.strftime('%d.%m.%Y %H:%M') }}</h1>
-<table><tr><th>Клиент</th><th>Статус</th></tr>{% for r in rows %}<tr><td>{{ r.user.full_name }}</td><td>{{ r.status }}</td></tr>{% endfor %}</table>{% endblock %}
+<table><tr><th>Клиент</th><th>Статус</th></tr>{% for r in rows %}<tr><td>{{ r.user.full_name }}</td><td>{{ r.status|ru }}</td></tr>{% endfor %}</table>{% endblock %}

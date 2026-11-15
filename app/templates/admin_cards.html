@@ -1,3 +1,3 @@
 {% extends "base.html" %}{% block content %}<h1>Карты доступа</h1>
 <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input name="card_uid" placeholder="ID карты (HEX)" required> <input name="user_id" placeholder="ID клиента" required> <button class="btn">Выдать</button></form>
-<table><tr><th>ID</th><th>UID</th><th>Клиент</th><th>Статус</th></tr>{% for c in cards %}<tr><td>{{ c.id }}</td><td>{{ c.card_uid }}</td><td>{{ c.user.full_name }}</td><td>{{ c.status }}</td></tr>{% endfor %}</table>{% endblock %}
+<table><tr><th>ID</th><th>UID</th><th>Клиент</th><th>Статус</th></tr>{% for c in cards %}<tr><td>{{ c.id }}</td><td>{{ c.card_uid }}</td><td>{{ c.user.full_name }}</td><td>{{ c.status|ru }}</td></tr>{% endfor %}</table>{% endblock %}

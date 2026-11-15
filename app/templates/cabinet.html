@@ -3,5 +3,5 @@
 <form class="inline" method="post" action="{{ url_for('client.' ~ ('unfreeze' if ms.status=='frozen' else 'freeze')) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn">{{ 'Снять заморозку' if ms.status=='frozen' else 'Заморозить' }}</button></form>
 {% else %}<h3>Оформить абонемент</h3>{% for p in plans %}<form class="inline" method="post" action="{{ url_for('client.buy', plan_id=p.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn">{{ p.name }} — {{ p.price }} ₽</button></form> {% endfor %}{% endif %}
 <h3>Мои записи</h3><table><tr><th>Занятие</th><th>Дата</th><th>Статус</th><th></th></tr>
-{% for b in bookings %}<tr><td>{{ b.group_class.title }}</td><td>{{ b.group_class.starts_at.strftime('%d.%m.%Y %H:%M') }}</td><td>{{ b.status }}</td>
+{% for b in bookings %}<tr><td>{{ b.group_class.title }}</td><td>{{ b.group_class.starts_at.strftime('%d.%m.%Y %H:%M') }}</td><td>{{ b.status|ru }}</td>
 <td>{% if b.status=='booked' %}<form class="inline" method="post" action="{{ url_for('client.cancel', booking_id=b.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn">Отменить</button></form>{% endif %}</td></tr>{% endfor %}</table>{% endblock %}

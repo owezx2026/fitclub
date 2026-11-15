@@ -19,6 +19,12 @@ def create_app(config_object=Config):
     for b in (auth_bp, public_bp, client_bp, staff_bp, admin_bp):
         app.register_blueprint(b)
 
+    labels = {"booked": "записан", "attended": "посетил", "cancelled": "отменено",
+              "ok": "проход разрешён", "denied_unknown": "карта не найдена",
+              "denied_blocked": "карта заблокирована", "denied_no_membership": "нет действующего абонемента",
+              "active": "действует", "blocked": "заблокирована"}
+    app.jinja_env.filters["ru"] = lambda v: labels.get(v, v)
+
     @app.after_request
     def headers(resp):
         resp.headers["X-Content-Type-Options"] = "nosniff"

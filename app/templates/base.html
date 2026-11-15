@@ -8,7 +8,7 @@
  {% if current_user.role=='client' %}<a href="{{ url_for('client.cabinet') }}">Кабинет</a>{% endif %}
  {% if current_user.role in ('staff','admin') %}<a href="{{ url_for('staff.classes') }}">Занятия</a><a href="{{ url_for('staff.checkin') }}">Вход по карте</a>{% endif %}
  {% if current_user.role=='admin' %}<a href="{{ url_for('admin.users') }}">Пользователи</a><a href="{{ url_for('admin.cards') }}">Карты</a><a href="{{ url_for('admin.logs') }}">Журнал</a>{% endif %}
- <span class="sp"></span><span style="color:#ccd">{{ current_user.full_name }}</span>
+ <span class="sp"></span><span class="who">{{ current_user.full_name }}</span>
  <form class="inline" method="post" action="{{ url_for('auth.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button>Выйти</button></form>
 {% else %}<span class="sp"></span><a href="{{ url_for('auth.login') }}">Вход</a><a href="{{ url_for('auth.register') }}">Регистрация</a>{% endif %}
 </nav><main>
