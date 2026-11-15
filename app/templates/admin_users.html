@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}<h1>Пользователи</h1>
+<table><tr><th>ID</th><th>ФИО</th><th>Email</th><th>Телефон</th><th>Роль</th><th>Активен</th><th></th></tr>
+{% for u in users %}<tr><td>{{ u.id }}</td><td>{{ u.full_name }}</td><td>{{ u.email }}</td><td>{{ u.phone }}</td>
+<td><form class="inline" method="post" action="{{ url_for('admin.set_role', uid=u.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><select name="role">{% for r in roles %}<option {{ 'selected' if r==u.role }}>{{ r }}</option>{% endfor %}</select><button>ОК</button></form></td>
+<td>{{ 'да' if u.is_active_flag else 'нет' }}</td>
+<td><form class="inline" method="post" action="{{ url_for('admin.toggle', uid=u.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button>{{ 'Блок.' if u.is_active_flag else 'Разблок.' }}</button></form></td></tr>{% endfor %}</table>{% endblock %}

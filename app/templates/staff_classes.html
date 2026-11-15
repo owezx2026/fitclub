@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}<h1>Групповые занятия</h1>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<input name="title" placeholder="Название" required> <input name="hall" placeholder="Зал" required>
+<input name="starts_at" type="datetime-local" required> <input name="duration_min" type="number" value="60"> <input name="capacity" type="number" value="15"> <button class="btn">Добавить</button></form>
+<table><tr><th>Дата</th><th>Название</th><th>Зал</th><th>Мест</th><th></th></tr>
+{% for c in classes %}<tr><td>{{ c.starts_at.strftime('%d.%m.%Y %H:%M') }}</td><td>{{ c.title }}</td><td>{{ c.hall }}</td><td>{{ c.capacity }}</td><td><a href="{{ url_for('staff.class_roster', class_id=c.id) }}">Список</a></td></tr>{% endfor %}</table>{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}<h1>Личный кабинет</h1>
+{% if ms %}<p>Абонемент «{{ ms.plan.name }}»: до {{ ms.end_date.strftime('%d.%m.%Y') }}, статус: <b>{{ {'active':'действует','frozen':'заморожен'}[ms.status] }}</b>, заморозка использована {{ ms.freeze_days_used }} из {{ ms.plan.max_freeze_days }} дн.</p>
+<form class="inline" method="post" action="{{ url_for('client.' ~ ('unfreeze' if ms.status=='frozen' else 'freeze')) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn">{{ 'Снять заморозку' if ms.status=='frozen' else 'Заморозить' }}</button></form>
+{% else %}<h3>Оформить абонемент</h3>{% for p in plans %}<form class="inline" method="post" action="{{ url_for('client.buy', plan_id=p.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn">{{ p.name }} — {{ p.price }} ₽</button></form> {% endfor %}{% endif %}
+<h3>Мои записи</h3><table><tr><th>Занятие</th><th>Дата</th><th>Статус</th><th></th></tr>
+{% for b in bookings %}<tr><td>{{ b.group_class.title }}</td><td>{{ b.group_class.starts_at.strftime('%d.%m.%Y %H:%M') }}</td><td>{{ b.status }}</td>
+<td>{% if b.status=='booked' %}<form class="inline" method="post" action="{{ url_for('client.cancel', booking_id=b.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn">Отменить</button></form>{% endif %}</td></tr>{% endfor %}</table>{% endblock %}
