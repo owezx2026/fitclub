@@ -7,3 +7,4 @@ cryptography>=43
 python-dotenv==1.*
 psycopg2-binary==2.9.*
 pytest>=8
+gunicorn==23.*
