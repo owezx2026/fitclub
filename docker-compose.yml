@@ -19,11 +19,10 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    env_file:
+      - .env
     environment:
-      SECRET_KEY: ${SECRET_KEY:?задайте SECRET_KEY в .env}
-      FIELD_ENCRYPTION_KEY: ${FIELD_ENCRYPTION_KEY:?задайте FIELD_ENCRYPTION_KEY в .env}
       DATABASE_URL: postgresql+psycopg2://fitclub:${POSTGRES_PASSWORD:-fitclub}@db:5432/fitclub
-      COOKIE_SECURE: ${COOKIE_SECURE:-0}
     ports:
       - "8000:8000"
     restart: unless-stopped
@@ -38,10 +37,9 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    env_file:
+      - .env
     environment:
-      SECRET_KEY: ${SECRET_KEY:?задайте SECRET_KEY в .env}
-      FIELD_ENCRYPTION_KEY: ${FIELD_ENCRYPTION_KEY:?задайте FIELD_ENCRYPTION_KEY в .env}
       DATABASE_URL: postgresql+psycopg2://fitclub:${POSTGRES_PASSWORD:-fitclub}@db:5432/fitclub
-
 volumes:
   pgdata:
