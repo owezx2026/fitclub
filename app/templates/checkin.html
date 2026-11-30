@@ -1,3 +1,4 @@
 {% extends "base.html" %}{% block content %}<h1>Вход по карте</h1>
 <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input name="card_uid" placeholder="ID карты" required autofocus> <button class="btn">Проверить</button></form>
-{% if result %}<div class="{{ 'ok' if result=='ok' else 'error' }}">Результат: {{ result|ru }}</div>{% endif %}{% endblock %}
+{% if result %}<div class="{{ 'ok' if result=='ok' else 'error' }}">Результат: {{ result|ru }}</div>{% endif %}
+{% if card %}<p>Карта: {{ card.card_uid }} — владелец: {{ card.user.full_name }}, статус: {{ card.status|ru }}</p>{% endif %}{% endblock %}

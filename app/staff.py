@@ -51,6 +51,7 @@ def class_roster(class_id):
 @roles_required("staff", "admin")
 def checkin():
     result = None
+    card = None
     if request.method == "POST":
         uid = request.form.get("card_uid", "").strip().upper()
         card = AccessCard.query.filter_by(card_uid=uid).first()
@@ -66,4 +67,4 @@ def checkin():
             db.session.add(Visit(card_id=card.id, entered_at=datetime.now(), result=result))
             db.session.commit()
         log_action("checkin", f"{uid}:{result}")
-    return render_template("checkin.html", result=result)
+    return render_template("checkin.html", result=result, card=card)
