@@ -1,6 +1,4 @@
 .git
 .env
-docs
-tests
 **/__pycache__
 *.pyc
